@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: CaptionCraft AI API
+  description: Generate optimized social media captions with emojis and hashtags.
+  version: "1.0.0"
+
+servers:
+  - url: https://YOUR_BACKEND_URL
+    description: Production server
+
+paths:
+  /generate-caption:
+    post:
+      operationId: generateCaption
+      summary: Generate social media captions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - platform
+                - tone
+                - language
+                - topic
+              properties:
+                platform:
+                  type: string
+                  example: Instagram
+                tone:
+                  type: string
+                  example: viral
+                language:
+                  type: string
+                  example: English
+                topic:
+                  type: string
+                  example: Launching a new fitness routine
+      responses:
+        "200":
+          description: Captions generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  captions:
+                    type: array
+                    items:
+                      type: string
